@@ -11,7 +11,19 @@ fi
 ##### LAUNCH NIX UPDATE #####
 #
 # Cross-platform: update flake inputs, then apply config via nixswitch (OS-aware).
-alias nixupdate="sh $HOME/dotfiles/zsh/scripts/nixupdate.sh && nixswitch"
+# Function (not alias) so arguments reach the script: nixupdate 7 / nixupdate nixpkgs nvf
+# Press Tab after `nixupdate ` to see the options.
+unalias nixupdate 2>/dev/null
+function nixupdate {
+  bash "$HOME/dotfiles/zsh/scripts/nixupdate.sh" "$@" && nixswitch
+}
+
+_nixupdate() {
+  local -a opts
+  opts=("${(@f)$(bash "$HOME/dotfiles/zsh/scripts/nixupdate.sh" --list)}")
+  _describe -t inputs 'flake input' opts
+}
+(( $+functions[compdef] )) && compdef _nixupdate nixupdate
 #
 #############################
 
