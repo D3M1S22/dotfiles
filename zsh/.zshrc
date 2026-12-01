@@ -38,6 +38,12 @@ local here="${${(%):-%N}:A:h}"
 #
 #################
 
+##### plugins #####
+#
+  [ -f $here/plugins/index.zsh ] && source $here/plugins/index.zsh
+#
+###################
+
 reboot-win() {
     # Find the boot number for Windows
     WIN_BOOTNUM=$(efibootmgr | grep -i "Windows Boot Manager" | grep -oP 'Boot\K[0-9A-Fa-f]{4}')

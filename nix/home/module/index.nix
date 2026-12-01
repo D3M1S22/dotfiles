@@ -2,6 +2,7 @@
 { lib, isDarwin ? false, isLinux ? false, ... }: {
   imports = [
     ./zsh/zsh.nix
+    ./zsh-plugins/zsh-plugins.nix #zsh-plugins
     ./ghostty/ghostty.nix
     # ./thunderbird/thunderbird.nix
     ./cursor/cursor.nix
