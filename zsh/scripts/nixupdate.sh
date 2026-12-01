@@ -58,11 +58,11 @@ for arg in "$@"; do
   esac
 done
 
-# Use sudo only on macOS
-nix_cmd=(nix)
-[[ "$(uname)" == "Darwin" ]] && nix_cmd=(sudo nix)
-
 cd ~/dotfiles/nix || exit 1
+
+# Only use sudo if flake.lock isn't writable (sudo would leave it root-owned)
+nix_cmd=(nix)
+[[ -e flake.lock && ! -w flake.lock ]] && nix_cmd=(sudo nix)
 if [[ -n "${all:-}" ]]; then
   echo "Updating all inputs on $(uname)"
   "${nix_cmd[@]}" flake update
